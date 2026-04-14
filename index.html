@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SoberSimha — Coming to Bangalore</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Baloo+2:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold:#F5A623; --gold-dark:#C8841A; --gold-light:#FFD580;
+  --brown:#3B1F0A; --cream:#FFF8EE; --night:#0D0A1A;
+  --red:#E8382A; --green:#2ECC71; --white:#fff; --muted:#C8B89A;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--night);color:var(--white);font-family:'Poppins',sans-serif;overflow-x:hidden;}
+*{cursor:none!important;}
+
+/* ── STARS ── */
+.stars{position:fixed;inset:0;z-index:0;pointer-events:none;}
+.star{position:absolute;background:#fff;border-radius:50%;animation:twinkle var(--d,3s) ease-in-out infinite var(--dl,0s);}
+@keyframes twinkle{0%,100%{opacity:.15;transform:scale(1);}50%{opacity:1;transform:scale(1.5);}}
+
+/* ── SKYLINE ── */
+.skyline{position:fixed;bottom:0;left:0;right:0;z-index:1;pointer-events:none;}
+
+/* ── CUSTOM CURSOR ── */
+#cur{position:fixed;z-index:9999;pointer-events:none;width:14px;height:14px;top:0;left:0;margin:-7px 0 0 -7px;border-radius:50%;background:var(--gold);will-change:transform;}
+#cur.dn{transform:scale(.5);}
+
+/* ── CURSOR SIMHA ── */
+#cSimha{position:fixed;z-index:9998;pointer-events:none;width:100px;height:120px;will-change:transform;top:0;left:0;}
+#cSimha svg{width:100%;height:100%;overflow:visible;}
+.paw-trail{position:fixed;z-index:9997;pointer-events:none;font-size:13px;animation:pawFade .7s ease forwards;}
+@keyframes pawFade{0%{opacity:.85;transform:scale(1) rotate(var(--r,0deg));}100%{opacity:0;transform:scale(.2) translateY(-18px) rotate(var(--r,0deg));}}
+
+/* ── REACTION BUBBLE ── */
+#rxn{
+  position:fixed;z-index:10000;pointer-events:none;
+  background:#fff;color:#3B1F0A;
+  font-family:'Poppins',sans-serif;font-size:.68rem;font-weight:700;
+  padding:5px 10px;border-radius:10px 10px 10px 3px;
+  white-space:nowrap;box-shadow:0 3px 14px rgba(0,0,0,.35);
+  opacity:0;transform:scale(.4) translateY(8px);
+  transition:opacity .2s,transform .28s cubic-bezier(.34,1.56,.64,1);
+}
+#rxn.on{opacity:1;transform:scale(1) translateY(0);}
+#rxn::after{content:'';position:absolute;bottom:-6px;left:10px;border:6px solid transparent;border-top-color:#fff;border-bottom:0;}
+
+/* ── NAV ── */
+nav{position:relative;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:1.1rem 2.5rem;}
+.logo-wrap{display:flex;align-items:center;gap:10px;cursor:default;}
+.logo-en{font-family:'Bebas Neue',sans-serif;font-size:2.1rem;color:var(--gold);letter-spacing:2px;line-height:1;}
+.logo-kn{font-family:'Baloo 2',sans-serif;font-size:1.15rem;font-weight:700;color:var(--gold-light);line-height:1;opacity:.75;}
+.logo-swap{display:flex;flex-direction:column;gap:2px;transition:opacity .2s;}
+.logo-swap:hover .logo-en{opacity:0;transform:translateY(-4px);}
+.logo-swap:hover .logo-kn{opacity:1!important;transform:translateY(-20px);font-size:1.6rem;color:var(--gold);}
+.logo-kn{transition:all .3s cubic-bezier(.34,1.56,.64,1);}
+.logo-en{transition:all .3s ease;}
+.logo-paw{font-size:1.6rem;animation:pawbounce 2s ease-in-out infinite;display:inline-block;}
+@keyframes pawbounce{0%,100%{transform:rotate(-12deg);}50%{transform:rotate(12deg);}}
+.nav-right{display:flex;align-items:center;gap:12px;}
+.nav-kn{font-family:'Baloo 2',sans-serif;font-size:1rem;font-weight:700;color:var(--gold-light);opacity:.7;letter-spacing:.5px;position:relative;cursor:default;transition:all .3s;}
+.nav-kn::before{content:'SoberSimha';position:absolute;inset:0;font-family:'Bebas Neue',sans-serif;font-size:1.2rem;color:var(--gold);opacity:0;transition:opacity .3s,transform .3s;transform:translateY(6px);letter-spacing:1px;white-space:nowrap;}
+.nav-kn:hover{opacity:0;}
+.nav-kn:hover::before{opacity:1;transform:translateY(0);}
+.badge{background:var(--gold);color:var(--brown);font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:2px;padding:4px 14px;border-radius:20px;animation:pulse 2s ease-in-out infinite;}
+@keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.06);}}
+
+/* ── HERO ── */
+.hero{position:relative;z-index:5;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem;padding-bottom:140px;}
+.hero-eyebrow{font-family:'Poppins',sans-serif;font-size:.78rem;font-weight:800;letter-spacing:5px;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;animation:fadeUp .8s ease both;}
+.hero-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(4.5rem,13vw,10rem);line-height:.88;margin-bottom:.5rem;animation:fadeUp .8s .15s ease both;letter-spacing:3px;}
+.hero-title .gold{color:var(--gold);display:block;}
+.hero-title .white{color:#fff;display:block;}
+.hero-kn{font-family:'Baloo 2',sans-serif;font-size:1.2rem;font-weight:600;color:var(--muted);margin-bottom:2rem;animation:fadeUp .8s .3s ease both;}
+.hero-sub{font-family:'Poppins',sans-serif;font-size:1.05rem;font-weight:500;color:var(--cream);max-width:520px;line-height:1.75;margin-bottom:2.5rem;animation:fadeUp .8s .45s ease both;}
+.hero-sub .hl{color:var(--gold);font-weight:700;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:translateY(0);}}
+
+/* ── MAIN LION ── */
+.lion-wrap{position:relative;width:300px;height:310px;margin:0 auto 1rem;animation:fadeUp .8s .1s ease both;}
+.lion-svg{width:100%;height:100%;overflow:visible;}
+.lion-body-grp{animation:lionFloat 3.2s ease-in-out infinite;}
+@keyframes lionFloat{0%,100%{transform:translateY(0) rotate(-1.2deg);}50%{transform:translateY(-16px) rotate(1.2deg);}}
+.leye,.reye{animation:blink 5s ease-in-out infinite;}
+@keyframes blink{0%,88%,100%{transform:scaleY(1);}92%,95%{transform:scaleY(.04);}}
+.leye{transform-origin:92px 100px;}
+.reye{transform-origin:128px 100px;}
+.lion-tail-grp{animation:tailWag 1.3s ease-in-out infinite;transform-origin:155px 192px;}
+@keyframes tailWag{0%,100%{transform:rotate(-14deg);}50%{transform:rotate(14deg);}}
+
+/* ── SPEECH BUBBLE ── */
+.speech-bubble{position:absolute;top:-8px;right:-35px;background:#fff;color:var(--brown);font-family:'Poppins',sans-serif;font-size:.72rem;font-weight:700;padding:8px 12px;border-radius:14px 14px 14px 3px;white-space:nowrap;animation:bubblePop .5s 1.6s cubic-bezier(.34,1.56,.64,1) both;box-shadow:0 4px 16px rgba(0,0,0,.3);line-height:1.4;z-index:10;}
+.speech-bubble::after{content:'';position:absolute;bottom:-8px;left:12px;border:8px solid transparent;border-top-color:#fff;border-bottom:0;}
+@keyframes bubblePop{from{opacity:0;transform:scale(.3) rotate(-12deg);}to{opacity:1;transform:scale(1) rotate(0);}}
+
+/* ── PILLS ── */
+.pills{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:2.5rem;animation:fadeUp .8s .6s ease both;}
+.pill{background:rgba(245,166,35,.1);border:1px solid rgba(245,166,35,.35);color:var(--gold-light);font-family:'Poppins',sans-serif;font-size:.78rem;font-weight:600;padding:6px 16px;border-radius:30px;transition:background .2s,transform .2s;}
+.pill:hover{background:rgba(245,166,35,.25);transform:translateY(-3px);}
+
+/* ── FORM ── */
+.form-card{background:rgba(255,255,255,.05);backdrop-filter:blur(12px);border:1px solid rgba(245,166,35,.2);border-radius:20px;padding:2rem 2.5rem;max-width:460px;width:100%;margin:0 auto;animation:fadeUp .8s .75s ease both;}
+.form-title{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:var(--gold);letter-spacing:2px;margin-bottom:.3rem;}
+.form-sub{font-size:.78rem;color:var(--muted);margin-bottom:1.2rem;}
+.input-row{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:10px 14px;margin-bottom:10px;transition:border-color .2s;}
+.input-row:focus-within{border-color:var(--gold);background:rgba(245,166,35,.07);}
+.input-icon{font-size:1.1rem;flex-shrink:0;}
+.input-row input{background:transparent;border:none;outline:none;color:#fff;font-family:'Poppins',sans-serif;font-size:.88rem;font-weight:500;width:100%;}
+.input-row input::placeholder{color:rgba(255,255,255,.3);font-weight:400;}
+.submit-btn{width:100%;margin-top:6px;background:var(--gold);color:var(--brown);border:none;font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:2px;padding:13px;border-radius:12px;transition:background .2s,transform .15s;position:relative;overflow:hidden;}
+.submit-btn:hover{background:var(--gold-light);transform:translateY(-2px);}
+.submit-btn:active{transform:scale(.97);}
+.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.35);transform:scale(0);animation:rippleA .6s linear;pointer-events:none;}
+@keyframes rippleA{to{transform:scale(4);opacity:0;}}
+.success-box{display:none;text-align:center;padding:1rem 0;}
+.success-box.show{display:block;animation:fadeUp .5s ease both;}
+.success-icon{font-size:3rem;margin-bottom:.5rem;display:block;animation:bounceIn .6s cubic-bezier(.34,1.56,.64,1) both;}
+@keyframes bounceIn{from{transform:scale(0);}to{transform:scale(1);}}
+.success-msg{font-size:1rem;font-weight:700;color:var(--green);}
+.success-sub{font-size:.78rem;color:var(--muted);margin-top:4px;}
+
+/* ── SECTIONS ── */
+.how{position:relative;z-index:5;padding:5rem 2rem 2rem;text-align:center;}
+.section-label{font-family:'Bebas Neue',sans-serif;font-size:3rem;color:var(--gold);margin-bottom:.2rem;letter-spacing:2px;}
+.section-sub{font-size:.85rem;color:var(--muted);margin-bottom:3rem;}
+.steps{display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;max-width:860px;margin:0 auto;}
+.step{background:rgba(255,255,255,.04);border:1px solid rgba(245,166,35,.15);border-radius:16px;padding:1.5rem 1.2rem;flex:1;min-width:180px;max-width:200px;transition:transform .25s,border-color .25s;}
+.step:hover{transform:translateY(-8px);border-color:rgba(245,166,35,.5);}
+.step-emoji{font-size:2.4rem;margin-bottom:.7rem;display:block;}
+.step-num{font-family:'Bebas Neue',sans-serif;font-size:.85rem;color:var(--gold);letter-spacing:2px;margin-bottom:4px;}
+.step-title{font-size:.9rem;font-weight:700;margin-bottom:4px;}
+.step-desc{font-size:.75rem;color:var(--muted);line-height:1.5;}
+.stat-bar{position:relative;z-index:5;display:flex;justify-content:center;gap:1.5rem;flex-wrap:wrap;padding:2rem 2rem;max-width:760px;margin:0 auto;}
+.stat{text-align:center;background:rgba(245,166,35,.07);border:1px solid rgba(245,166,35,.2);border-radius:16px;padding:1.2rem 1.5rem;flex:1;min-width:130px;}
+.stat-val{font-family:'Bebas Neue',sans-serif;font-size:2.8rem;color:var(--gold);line-height:1;letter-spacing:2px;}
+.stat-label{font-size:.72rem;color:var(--muted);margin-top:4px;text-transform:uppercase;letter-spacing:1px;}
+.fun-section{position:relative;z-index:5;text-align:center;padding:2rem 2rem 4rem;}
+.meter-wrap{max-width:420px;margin:1.5rem auto;background:rgba(255,255,255,.04);border:1px solid rgba(245,166,35,.2);border-radius:20px;padding:1.5rem;}
+.meter-label{font-size:.8rem;color:var(--muted);margin-bottom:8px;}
+.meter-bar-bg{height:18px;border-radius:20px;background:rgba(255,255,255,.08);overflow:hidden;}
+.meter-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#2ECC71,#F5A623,#E8382A);width:0%;transition:width 1.1s cubic-bezier(.34,1.3,.64,1);}
+.meter-emoji{font-size:2rem;margin-top:10px;display:block;transition:all .4s;}
+.meter-msg{font-size:.82rem;color:var(--gold-light);font-weight:600;margin-top:6px;}
+input[type=range].drunkslider{width:100%;margin-top:12px;accent-color:var(--gold);}
+
+/* ── PROBLEMS ── */
+.problems-section{position:relative;z-index:5;padding:4rem 2rem 3rem;text-align:center;}
+.problems-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.2rem;max-width:980px;margin:2rem auto 0;}
+.problem-card{background:rgba(255,255,255,.04);border:1px solid rgba(245,166,35,.16);border-radius:18px;padding:1.5rem 1.3rem;text-align:left;transition:transform .25s,border-color .25s,background .25s;position:relative;overflow:hidden;}
+.problem-card:hover{transform:translateY(-6px) rotate(-.4deg);border-color:rgba(245,166,35,.5);background:rgba(245,166,35,.06);}
+.problem-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;border-radius:18px 18px 0 0;background:var(--gold);opacity:0;transition:opacity .25s;}
+.problem-card:hover::before{opacity:1;}
+.pc-icon{font-size:2.4rem;margin-bottom:.6rem;display:block;animation:pcWob 3s ease-in-out infinite;}
+@keyframes pcWob{0%,100%{transform:rotate(-4deg);}50%{transform:rotate(4deg);}}
+.problem-card:nth-child(2) .pc-icon{animation-delay:-.5s;}
+.problem-card:nth-child(3) .pc-icon{animation-delay:-1s;}
+.problem-card:nth-child(4) .pc-icon{animation-delay:-1.5s;}
+.problem-card:nth-child(5) .pc-icon{animation-delay:-2s;}
+.problem-card:nth-child(6) .pc-icon{animation-delay:-2.5s;}
+.pc-problem{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;color:var(--red);margin-bottom:4px;}
+.pc-title{font-family:'Bebas Neue',sans-serif;font-size:1.45rem;color:#fff;margin-bottom:6px;line-height:1.1;letter-spacing:1px;}
+.pc-desc{font-size:.77rem;color:var(--muted);line-height:1.6;margin-bottom:10px;}
+.pc-simha{display:flex;align-items:flex-start;gap:8px;background:rgba(245,166,35,.1);border-radius:10px;padding:8px 10px;margin-top:8px;}
+.pc-simha-face{font-size:1.4rem;flex-shrink:0;margin-top:2px;}
+.pc-simha-quote{font-size:.74rem;font-weight:600;color:var(--gold-light);font-style:italic;line-height:1.5;}
+.pc-vs{display:flex;align-items:center;gap:6px;margin-top:8px;}
+.pc-bad{font-size:.7rem;color:var(--red);font-weight:700;background:rgba(232,56,42,.1);border-radius:6px;padding:3px 8px;flex:1;text-align:center;}
+.pc-vs-label{font-size:.62rem;font-weight:900;color:var(--muted);}
+.pc-good{font-size:.7rem;color:var(--green);font-weight:700;background:rgba(46,204,113,.1);border-radius:6px;padding:3px 8px;flex:1;text-align:center;}
+.fact-strip{max-width:700px;margin:2.5rem auto 0;background:rgba(232,56,42,.08);border:1px solid rgba(232,56,42,.2);border-radius:16px;padding:1.2rem 1.5rem;display:flex;align-items:center;gap:14px;text-align:left;}
+.fact-icon{font-size:2rem;flex-shrink:0;}
+.fact-text{font-size:.78rem;color:var(--muted);line-height:1.65;}
+.fact-text strong{color:#fff;font-weight:700;}
+
+/* ── FOOTER ── */
+footer{position:relative;z-index:5;text-align:center;padding:2rem;border-top:1px solid rgba(255,255,255,.05);font-size:.75rem;color:var(--muted);}
+footer span{color:var(--gold);font-weight:700;}
+
+/* ── FLOATING PAWS BG ── */
+.fp{position:fixed;font-size:1.4rem;opacity:.05;z-index:2;pointer-events:none;animation:floatPaw var(--dur,8s) linear infinite var(--del,0s);}
+@keyframes floatPaw{0%{transform:translateY(100vh) rotate(0);opacity:0;}10%{opacity:.05;}90%{opacity:.05;}100%{transform:translateY(-80px) rotate(360deg);opacity:0;}}
+
+
+/* ── TESTIMONIALS ── */
+.testi-section{position:relative;z-index:5;padding:4rem 2rem 3rem;text-align:center;}
+.testi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.1rem;max-width:960px;margin:2rem auto 0;}
+.testi-card{background:rgba(255,255,255,.04);border:1px solid rgba(245,166,35,.15);border-radius:18px;padding:1.4rem;text-align:left;transition:transform .25s,border-color .25s;position:relative;}
+.testi-card:hover{transform:translateY(-6px);border-color:rgba(245,166,35,.45);}
+.testi-stars{color:#F5A623;font-size:1rem;margin-bottom:.5rem;letter-spacing:2px;}
+.testi-text{font-size:.82rem;color:var(--cream);line-height:1.65;font-style:italic;margin-bottom:.9rem;}
+.testi-bottom{display:flex;align-items:center;gap:10px;}
+.testi-avatar{width:38px;height:38px;border-radius:50%;background:rgba(245,166,35,.2);border:1.5px solid rgba(245,166,35,.4);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;}
+.testi-name{font-size:.8rem;font-weight:700;color:var(--white);}
+.testi-tag{font-size:.68rem;color:var(--muted);}
+.testi-verified{position:absolute;top:14px;right:14px;font-size:.6rem;font-weight:700;background:rgba(46,204,113,.15);color:#2ECC71;border:1px solid rgba(46,204,113,.3);padding:2px 8px;border-radius:20px;letter-spacing:.5px;}
+.testi-bar{max-width:520px;margin:2.5rem auto 0;background:rgba(245,166,35,.08);border:1px solid rgba(245,166,35,.18);border-radius:16px;padding:1.1rem 1.4rem;display:flex;align-items:center;gap:12px;}
+.testi-bar-icon{font-size:1.8rem;flex-shrink:0;}
+.testi-bar-text{font-size:.8rem;color:var(--muted);line-height:1.6;}
+.testi-bar-text strong{color:var(--white);font-weight:700;}
+
+/* ── FARE CALCULATOR ── */
+.calc-section{position:relative;z-index:5;padding:4rem 2rem 3rem;text-align:center;}
+.calc-card{max-width:520px;margin:2rem auto 0;background:rgba(255,255,255,.04);border:1px solid rgba(245,166,35,.2);border-radius:22px;padding:2rem;}
+.calc-row{display:flex;align-items:center;gap:14px;margin-bottom:1.1rem;text-align:left;}
+.calc-label{font-size:.78rem;font-weight:600;color:var(--muted);width:100px;flex-shrink:0;}
+.calc-input{flex:1;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:9px 13px;color:#fff;font-family:'Poppins',sans-serif;font-size:.88rem;outline:none;transition:border-color .2s;}
+.calc-input:focus{border-color:var(--gold);}
+.calc-select{flex:1;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:9px 13px;color:#fff;font-family:'Poppins',sans-serif;font-size:.88rem;outline:none;-webkit-appearance:none;}
+.calc-select option{background:#1A1230;color:#fff;}
+.calc-btn{width:100%;background:var(--gold);color:var(--brown);border:none;font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:2px;padding:12px;border-radius:12px;margin-top:.5rem;transition:background .2s,transform .15s;}
+.calc-btn:hover{background:var(--gold-light);transform:translateY(-2px);}
+.calc-result{margin-top:1.4rem;padding:1.2rem;background:rgba(245,166,35,.1);border:1px solid rgba(245,166,35,.3);border-radius:14px;display:none;}
+.calc-result.show{display:block;animation:fadeUp .4s ease both;}
+.calc-fare{font-family:'Bebas Neue',sans-serif;font-size:3rem;color:var(--gold);letter-spacing:2px;line-height:1;}
+.calc-breakdown{font-size:.72rem;color:var(--muted);margin-top:6px;line-height:1.7;}
+.calc-simha{font-size:.78rem;font-weight:700;color:var(--gold-light);font-style:italic;margin-top:8px;}
+.calc-vs{display:flex;gap:8px;margin-top:10px;justify-content:center;}
+.calc-bad{font-size:.72rem;color:var(--red);font-weight:700;background:rgba(232,56,42,.1);border-radius:8px;padding:4px 12px;}
+.calc-good{font-size:.72rem;color:var(--green);font-weight:700;background:rgba(46,204,113,.1);border-radius:8px;padding:4px 12px;}
+
+/* ── HOW WE COMPARE ── */
+.compare-section{position:relative;z-index:5;padding:4rem 2rem 3rem;text-align:center;}
+.compare-table{max-width:720px;margin:2rem auto 0;border-radius:18px;overflow:hidden;border:1px solid rgba(245,166,35,.18);}
+.cmp-head{display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr;background:rgba(245,166,35,.12);padding:.8rem 1.2rem;font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:1.5px;color:var(--gold);}
+.cmp-head span:first-child{color:var(--muted);}
+.cmp-row{display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr;padding:.85rem 1.2rem;border-top:1px solid rgba(255,255,255,.05);font-size:.8rem;align-items:center;transition:background .2s;}
+.cmp-row:hover{background:rgba(245,166,35,.04);}
+.cmp-row span:first-child{color:var(--muted);font-weight:500;}
+.cmp-row .yes{color:#2ECC71;font-weight:700;font-size:1rem;}
+.cmp-row .no{color:#E8382A;font-weight:700;font-size:1rem;}
+.cmp-row .mid{color:#F5A623;font-weight:600;font-size:.78rem;}
+.cmp-simha-col{color:var(--gold);font-weight:700;}
+
+/* ── STICKY WA BAR ── */
+#waBar{position:fixed;bottom:0;left:0;right:0;z-index:8000;background:rgba(13,10,26,.92);backdrop-filter:blur(16px);border-top:1px solid rgba(245,166,35,.2);padding:.8rem 2rem;display:flex;align-items:center;justify-content:space-between;transform:translateY(100%);transition:transform .5s cubic-bezier(.34,1.56,.64,1);}
+#waBar.visible{transform:translateY(0);}
+.wa-bar-left{display:flex;align-items:center;gap:10px;}
+.wa-bar-lion{font-size:1.6rem;animation:pawbounce 2s ease-in-out infinite;}
+.wa-bar-text{font-size:.82rem;color:var(--cream);}
+.wa-bar-text strong{color:var(--gold);font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:1px;}
+.wa-btn{background:#25D366;color:#fff;border:none;font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:1.5px;padding:8px 20px;border-radius:30px;display:flex;align-items:center;gap:6px;white-space:nowrap;transition:transform .15s,background .2s;}
+.wa-btn:hover{background:#1ebe58;transform:scale(1.05);}
+.wa-bar-close{background:transparent;border:none;color:var(--muted);font-size:1.2rem;padding:4px 8px;transition:color .2s;flex-shrink:0;}
+.wa-bar-close:hover{color:#fff;}
+
+/* ── COUNTDOWN ── */
+.countdown-section{position:relative;z-index:5;padding:3rem 2rem;text-align:center;}
+.cd-wrap{max-width:560px;margin:1.5rem auto;display:flex;gap:1rem;justify-content:center;}
+.cd-box{flex:1;background:rgba(245,166,35,.08);border:1px solid rgba(245,166,35,.2);border-radius:16px;padding:1.2rem .5rem;}
+.cd-num{font-family:'Bebas Neue',sans-serif;font-size:3.2rem;color:var(--gold);letter-spacing:2px;line-height:1;display:block;}
+.cd-unit{font-size:.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:2px;margin-top:4px;}
+.cd-sub{font-size:.78rem;color:var(--muted);margin-top:1rem;}
+
+/* ── SOCIAL SHARE ── */
+.share-section{position:relative;z-index:5;padding:2rem 2rem 3rem;text-align:center;}
+.share-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:1.2rem;}
+.share-btn{display:flex;align-items:center;gap:7px;padding:9px 18px;border-radius:30px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.05);font-family:'Poppins',sans-serif;font-size:.8rem;font-weight:600;color:var(--white);transition:background .2s,transform .15s,border-color .2s;}
+.share-btn:hover{transform:translateY(-3px);}
+.share-btn.wa{border-color:rgba(37,211,102,.4);background:rgba(37,211,102,.08);color:#25D366;}
+.share-btn.wa:hover{background:rgba(37,211,102,.2);}
+.share-btn.tw{border-color:rgba(29,161,242,.4);background:rgba(29,161,242,.08);color:#1DA1F2;}
+.share-btn.tw:hover{background:rgba(29,161,242,.2);}
+.share-btn.cp{border-color:rgba(245,166,35,.4);background:rgba(245,166,35,.08);color:var(--gold);}
+.share-btn.cp:hover{background:rgba(245,166,35,.2);}
+.copied-toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--gold);color:var(--brown);font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:1px;padding:8px 20px;border-radius:20px;opacity:0;pointer-events:none;transition:all .3s;z-index:9000;}
+.copied-toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* ── ROAR COUNTER (fun stat) ── */
+.roar-band{position:relative;z-index:5;overflow:hidden;padding:1.5rem 0;background:rgba(245,166,35,.06);border-top:1px solid rgba(245,166,35,.1);border-bottom:1px solid rgba(245,166,35,.1);}
+.roar-ticker{display:flex;gap:3rem;white-space:nowrap;animation:tickerMove 18s linear infinite;}
+.roar-ticker-item{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:2px;color:var(--gold-light);opacity:.6;display:flex;align-items:center;gap:.6rem;}
+@keyframes tickerMove{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+
+/* ── SCROLL REVEAL ── */
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .7s ease,transform .7s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<!-- Custom cursor dot -->
+<div id="cur"></div>
+<!-- Reaction bubble -->
+<div id="rxn"></div>
+<!-- Cursor follower Simha — completely redrawn, centered at 50,55 -->
+<div id="cSimha">
+<svg viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg">
+  <!-- shadow -->
+  <ellipse id="cShadow" cx="50" cy="117" rx="20" ry="4" fill="rgba(0,0,0,0.3)"/>
+  <!-- tail: starts at body-right ~(68,90), curves up-right, tip with tuft -->
+  <g id="cTail">
+    <path d="M66 88 C82 82 92 68 86 50 C81 36 70 32 74 20" stroke="#C8841A" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M66 88 C82 82 92 68 86 50 C81 36 70 32 74 20" stroke="#E09020" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".5"/>
+    <ellipse cx="74" cy="17" rx="9" ry="7" fill="#F5A623" transform="rotate(-25,74,17)"/>
+    <ellipse cx="68" cy="14" rx="6" ry="4.5" fill="#FFD580" transform="rotate(-35,68,14)"/>
+    <ellipse cx="80" cy="15" rx="5.5" ry="4" fill="#F5A623" transform="rotate(-15,80,15)"/>
+  </g>
+  <!-- body + legs -->
+  <g id="cBody">
+    <!-- torso -->
+    <ellipse cx="50" cy="95" rx="22" ry="22" fill="#F0B830"/>
+    <!-- belly -->
+    <ellipse cx="50" cy="98" rx="13" ry="14" fill="#FFD870"/>
+    <!-- front paws -->
+    <ellipse cx="32" cy="110" rx="11" ry="7" fill="#F0B830"/>
+    <ellipse cx="68" cy="110" rx="11" ry="7" fill="#F0B830"/>
+    <!-- toes L -->
+    <circle cx="26" cy="115" r="3" fill="#E09820"/>
+    <circle cx="31" cy="117" r="3" fill="#E09820"/>
+    <circle cx="36" cy="115" r="3" fill="#E09820"/>
+    <!-- toes R -->
+    <circle cx="62" cy="115" r="3" fill="#E09820"/>
+    <circle cx="67" cy="117" r="3" fill="#E09820"/>
+    <circle cx="72" cy="115" r="3" fill="#E09820"/>
+    <!-- mane -->
+    <ellipse cx="50" cy="55" rx="30" ry="30" fill="#C8841A"/>
+    <ellipse cx="50" cy="55" rx="25" ry="25" fill="#E09020"/>
+    <!-- head -->
+    <ellipse cx="50" cy="55" rx="20" ry="21" fill="#F5C842"/>
+    <!-- ears -->
+    <ellipse cx="33" cy="37" rx="9" ry="8" fill="#C8841A" transform="rotate(-15,33,37)"/>
+    <ellipse cx="33" cy="37" rx="5.5" ry="4.5" fill="#E8A050" transform="rotate(-15,33,37)"/>
+    <ellipse cx="67" cy="37" rx="9" ry="8" fill="#C8841A" transform="rotate(15,67,37)"/>
+    <ellipse cx="67" cy="37" rx="5.5" ry="4.5" fill="#E8A050" transform="rotate(15,67,37)"/>
+    <!-- eye whites -->
+    <ellipse cx="41" cy="51" rx="6.5" ry="7" fill="white"/>
+    <ellipse cx="59" cy="51" rx="6.5" ry="7" fill="white"/>
+    <!-- pupils — moved by JS -->
+    <ellipse id="cpL" cx="42" cy="52" rx="3.8" ry="4.2" fill="#3B1F0A"/>
+    <ellipse id="cpR" cx="60" cy="52" rx="3.8" ry="4.2" fill="#3B1F0A"/>
+    <!-- eye shine -->
+    <circle cx="44" cy="49.5" r="1.4" fill="white"/>
+    <circle cx="62" cy="49.5" r="1.4" fill="white"/>
+    <!-- eyebrows -->
+    <path id="cbL" d="M35 44 Q41 40 47 43" stroke="#8B5E1A" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    <path id="cbR" d="M53 43 Q59 40 65 44" stroke="#8B5E1A" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    <!-- nose -->
+    <ellipse cx="50" cy="63" rx="6" ry="4.5" fill="#D4703A"/>
+    <ellipse cx="50" cy="61.5" rx="3.8" ry="2.8" fill="#B85A28"/>
+    <!-- mouth -->
+    <path id="cMouth" d="M44 68 Q50 75 56 68" stroke="#8B4020" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+    <!-- teeth -->
+    <rect x="46.5" y="68" width="3.5" height="4.5" rx="1.2" fill="white"/>
+    <rect x="51" y="68" width="3.5" height="4.5" rx="1.2" fill="white"/>
+    <!-- driver cap -->
+    <ellipse cx="50" cy="35" rx="18" ry="5.5" fill="#1A3A6F"/>
+    <rect x="32" y="30" width="36" height="7.5" rx="3" fill="#1A3A6F"/>
+    <rect x="32" y="33" width="36" height="3.5" fill="#1E4A8F"/>
+    <!-- cap bill -->
+    <ellipse cx="36" cy="37" rx="8" ry="3" fill="#152D5A"/>
+    <!-- badge -->
+    <circle cx="50" cy="33" r="3.5" fill="#F5A623"/>
+    <text x="50" y="35.5" text-anchor="middle" font-size="3.5" fill="#3B1F0A" font-weight="bold" font-family="Poppins,sans-serif">SS</text>
+    <!-- whiskers -->
+    <line x1="24" y1="62" x2="36" y2="63" stroke="#C8841A" stroke-width=".8" opacity=".45"/>
+    <line x1="24" y1="66" x2="36" y2="65.5" stroke="#C8841A" stroke-width=".8" opacity=".45"/>
+    <line x1="76" y1="62" x2="64" y2="63" stroke="#C8841A" stroke-width=".8" opacity=".45"/>
+    <line x1="76" y1="66" x2="64" y2="65.5" stroke="#C8841A" stroke-width=".8" opacity=".45"/>
+  </g>
+</svg>
+</div>
+
+<!-- Stars -->
+<div class="stars" id="stars"></div>
+
+<!-- Floating bg paws -->
+<div class="fp" style="left:7%;--dur:11s;--del:0s">🐾</div>
+<div class="fp" style="left:23%;--dur:9s;--del:2s">🐾</div>
+<div class="fp" style="left:54%;--dur:14s;--del:5s">🐾</div>
+<div class="fp" style="left:77%;--dur:10s;--del:1s">🐾</div>
+<div class="fp" style="left:91%;--dur:12s;--del:3.5s">🐾</div>
+
+<svg class="skyline" viewBox="0 0 1440 180" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+  <g fill="#1A1230">
+    <!-- Buildings -->
+    <rect x="0" y="80" width="60" height="100"/>
+    <rect x="10" y="60" width="16" height="20"/>
+    <rect x="22" y="50" width="4" height="10"/>
+    <rect x="70" y="100" width="80" height="80"/>
+    <rect x="90" y="85" width="18" height="15"/>
+    <rect x="160" y="70" width="50" height="110"/>
+    <rect x="175" y="55" width="6" height="15"/>
+    <rect x="178" y="48" width="2" height="7"/>
+    <rect x="220" y="110" width="40" height="70"/>
+    <rect x="270" y="55" width="70" height="125"/>
+    <rect x="285" y="40" width="8" height="15"/>
+    <rect x="350" y="90" width="55" height="90"/>
+    <rect x="415" y="75" width="35" height="105"/>
+    <rect x="460" y="95" width="90" height="85"/>
+    <rect x="480" y="78" width="12" height="17"/>
+    <rect x="560" y="60" width="65" height="120"/>
+    <rect x="578" y="44" width="6" height="16"/>
+    <rect x="580" y="36" width="2" height="8"/>
+    <rect x="635" y="85" width="45" height="95"/>
+    <rect x="690" y="100" width="70" height="80"/>
+    <rect x="770" y="65" width="55" height="115"/>
+    <rect x="785" y="50" width="8" height="15"/>
+    <rect x="835" y="90" width="40" height="90"/>
+    <rect x="885" y="75" width="80" height="105"/>
+    <rect x="900" y="58" width="14" height="17"/>
+    <rect x="975" y="100" width="60" height="80"/>
+    <rect x="1045" y="70" width="50" height="110"/>
+    <rect x="1060" y="55" width="6" height="15"/>
+    <rect x="1105" y="85" width="75" height="95"/>
+    <rect x="1130" y="68" width="10" height="17"/>
+    <rect x="1190" y="60" width="60" height="120"/>
+    <rect x="1205" y="43" width="8" height="17"/>
+    <rect x="1207" y="35" width="2" height="8"/>
+    <rect x="1260" y="90" width="50" height="90"/>
+    <rect x="1320" y="75" width="120" height="105"/>
+    <rect x="1350" y="55" width="18" height="20"/>
+    <rect x="1358" y="44" width="4" height="11"/>
+  </g>
+  <!-- Faint window lights -->
+  <g fill="#F5A623" opacity="0.15">
+    <rect x="75" y="108" width="4" height="4"/>
+    <rect x="83" y="108" width="4" height="4"/>
+    <rect x="75" y="118" width="4" height="4"/>
+    <rect x="280" y="65" width="5" height="5"/>
+    <rect x="295" y="75" width="5" height="5"/>
+    <rect x="565" y="72" width="5" height="5"/>
+    <rect x="580" y="82" width="5" height="5"/>
+    <rect x="775" y="78" width="5" height="5"/>
+    <rect x="895" y="85" width="5" height="5"/>
+    <rect x="910" y="95" width="5" height="5"/>
+    <rect x="1195" y="70" width="5" height="5"/>
+  </g>
+</svg>
+
+<!-- Nav -->
+<nav>
+  <div class="logo-wrap logo-swap">
+    <span class="logo-paw">🦁</span>
+    <div>
+      <div class="logo-en">SoberSimha</div>
+      <div class="logo-kn">ಸೋಬರ್ ಸಿಂಹ</div>
+    </div>
+  </div>
+  <div class="nav-right">
+    <div class="nav-kn">ಸೋಬರ್ ಸಿಂಹ</div>
+    <div class="badge">Roaring into BLR</div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="lion-wrap">
+    <div class="speech-bubble" id="speechBubble">🍺 You drink,<br>I drive. ROAR!</div>
+    <svg class="lion-svg" viewBox="0 0 220 250" xmlns="http://www.w3.org/2000/svg">
+
+      <!-- TAIL: hip at ~(155,192), S-curve right and up, fluffy tuft at tip -->
+      <g class="lion-tail-grp">
+        <path d="M155 192 C188 196 208 174 200 146 C192 120 174 113 180 94" stroke="#C8841A" stroke-width="9" fill="none" stroke-linecap="round"/>
+        <path d="M155 192 C188 196 208 174 200 146 C192 120 174 113 180 94" stroke="#E09020" stroke-width="5" fill="none" stroke-linecap="round" opacity=".55"/>
+        <!-- tuft -->
+        <ellipse cx="180" cy="91" rx="15" ry="11" fill="#F5A623" transform="rotate(-22,180,91)"/>
+        <ellipse cx="172" cy="87" rx="10" ry="7.5" fill="#FFD580" transform="rotate(-32,172,87)"/>
+        <ellipse cx="188" cy="88" rx="9" ry="6.5" fill="#F5A623" transform="rotate(-12,188,88)"/>
+        <ellipse cx="180" cy="83" rx="6" ry="5" fill="#FFE8A0" transform="rotate(-5,180,83)"/>
+      </g>
+
+      <!-- BODY GROUP floats -->
+      <g class="lion-body-grp">
+        <!-- torso -->
+        <ellipse cx="110" cy="190" rx="44" ry="52" fill="#F0B830"/>
+        <ellipse cx="110" cy="198" rx="28" ry="34" fill="#FFD870"/>
+        <!-- paws -->
+        <ellipse cx="72" cy="228" rx="21" ry="14" fill="#F0B830"/>
+        <ellipse cx="148" cy="228" rx="21" ry="14" fill="#F0B830"/>
+        <circle cx="63" cy="237" r="5.5" fill="#E09820"/>
+        <circle cx="72" cy="240" r="5.5" fill="#E09820"/>
+        <circle cx="81" cy="237" r="5.5" fill="#E09820"/>
+        <circle cx="139" cy="237" r="5.5" fill="#E09820"/>
+        <circle cx="148" cy="240" r="5.5" fill="#E09820"/>
+        <circle cx="157" cy="237" r="5.5" fill="#E09820"/>
+        <!-- seatbelt stripe -->
+        <rect x="84" y="168" width="5" height="48" rx="2.5" fill="#1A6FBF" opacity=".7" transform="rotate(-8,87,192)"/>
+        <!-- mane -->
+        <ellipse cx="110" cy="108" rx="70" ry="70" fill="#C8841A"/>
+        <ellipse cx="110" cy="108" rx="62" ry="62" fill="#E09020"/>
+        <!-- head -->
+        <ellipse cx="110" cy="108" rx="49" ry="51" fill="#F5C842"/>
+        <!-- ears -->
+        <ellipse cx="67" cy="66" rx="19" ry="17" fill="#C8841A" transform="rotate(-15,67,66)"/>
+        <ellipse cx="67" cy="66" rx="11" ry="10" fill="#E8A050" transform="rotate(-15,67,66)"/>
+        <ellipse cx="153" cy="66" rx="19" ry="17" fill="#C8841A" transform="rotate(15,153,66)"/>
+        <ellipse cx="153" cy="66" rx="11" ry="10" fill="#E8A050" transform="rotate(15,153,66)"/>
+        <!-- eye whites -->
+        <ellipse cx="91" cy="100" rx="11" ry="12" fill="white"/>
+        <ellipse cx="129" cy="100" rx="11" ry="12" fill="white"/>
+        <!-- pupils -->
+        <ellipse class="leye" cx="93" cy="102" rx="7" ry="8" fill="#3B1F0A"/>
+        <ellipse class="reye" cx="131" cy="102" rx="7" ry="8" fill="#3B1F0A"/>
+        <!-- shine -->
+        <circle cx="96" cy="98" r="2.5" fill="white"/>
+        <circle cx="134" cy="98" r="2.5" fill="white"/>
+        <!-- eyebrows -->
+        <path d="M80 89 Q92 83 103 88" stroke="#8B5E1A" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M117 88 Q128 83 140 89" stroke="#8B5E1A" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <!-- nose -->
+        <ellipse cx="110" cy="118" rx="12" ry="9" fill="#D4703A"/>
+        <ellipse cx="110" cy="116" rx="7.5" ry="5.5" fill="#B85A28"/>
+        <!-- mouth grin -->
+        <path d="M97 129 Q110 142 123 129" stroke="#8B4020" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+        <rect x="103" y="129" width="8" height="9" rx="2.5" fill="white"/>
+        <rect x="113" y="129" width="8" height="9" rx="2.5" fill="white"/>
+        <!-- whisker dots -->
+        <circle cx="84" cy="122" r="2.2" fill="#C8841A" opacity=".55"/>
+        <circle cx="84" cy="130" r="2.2" fill="#C8841A" opacity=".55"/>
+        <circle cx="136" cy="122" r="2.2" fill="#C8841A" opacity=".55"/>
+        <circle cx="136" cy="130" r="2.2" fill="#C8841A" opacity=".55"/>
+        <line x1="66" y1="122" x2="86" y2="123" stroke="#C8841A" stroke-width="1.5" opacity=".4"/>
+        <line x1="66" y1="130" x2="86" y2="129" stroke="#C8841A" stroke-width="1.5" opacity=".4"/>
+        <line x1="154" y1="122" x2="134" y2="123" stroke="#C8841A" stroke-width="1.5" opacity=".4"/>
+        <line x1="154" y1="130" x2="134" y2="129" stroke="#C8841A" stroke-width="1.5" opacity=".4"/>
+        <!-- driver cap brim + crown -->
+        <ellipse cx="110" cy="63" rx="38" ry="11" fill="#1A3A6F"/>
+        <rect x="72" y="57" width="76" height="13" rx="5" fill="#1A3A6F"/>
+        <rect x="72" y="62" width="76" height="6" fill="#1E4A8F"/>
+        <!-- cap bill -->
+        <ellipse cx="80" cy="70" rx="16" ry="5" fill="#152D5A"/>
+        <!-- cap badge -->
+        <circle cx="110" cy="61" r="7" fill="#F5A623"/>
+        <text x="110" y="64.5" text-anchor="middle" font-size="6.5" fill="#3B1F0A" font-weight="bold" font-family="Poppins,sans-serif">SS</text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="hero-eyebrow">Coming to Namma Bangalore</div>
+  <div class="hero-title"><span class="gold">Sober</span><span class="white">Simha</span></div>
+  <div class="hero-kn">ಸೋಬರ್ ಸಿಂಹ — The Sober Lion</div>
+  <div class="hero-sub">Had a few too many at <span class="hl">Toit? Arbor? Church Street?</span><br>Your Simha gets you &amp; your car home. <span class="hl">Safe. Every time.</span></div>
+
+  <div class="pills">
+    <span class="pill">🍺 Your car, our driver</span>
+    <span class="pill">📱 Just WhatsApp us</span>
+    <span class="pill">🦁 No drink &amp; drive stress</span>
+    <span class="pill">⚡ Arrives in minutes</span>
+    <span class="pill">🛡️ OTP verified trips</span>
+  </div>
+
+  <div class="form-card">
+    <div class="form-title">Be the first to ROAR</div>
+    <div class="form-sub">Get notified when we launch. Early birds get first-ride discount.</div>
+    <div id="formArea">
+      <div class="input-row"><span class="input-icon">📱</span><input type="tel" id="wpNum" placeholder="WhatsApp number (e.g. 98765 43210)" maxlength="15"/></div>
+      <div class="input-row"><span class="input-icon">✉️</span><input type="email" id="emailId" placeholder="Your email address"/></div>
+      <button class="submit-btn" id="submitBtn" onclick="handleSubmit(event)">🦁 NOTIFY ME AT LAUNCH</button>
+    </div>
+    <div class="success-box" id="successBox">
+      <span class="success-icon">🎉</span>
+      <div class="success-msg">Simha has your back!</div>
+      <div class="success-sub">We'll roar in your direction when we launch. Stay safe! 🦁</div>
+    </div>
+  </div>
+</section>
+
+<!-- How it works -->
+<section class="how reveal">
+  <div class="section-label">How Simha Works</div>
+  <div class="section-sub">Three steps. Zero stress. Maximum roar.</div>
+  <div class="steps">
+    <div class="step"><span class="step-emoji">📱</span><div class="step-num">Step 01</div><div class="step-title">WhatsApp us</div><div class="step-desc">Message location &amp; car type. No app needed. Just WhatsApp.</div></div>
+    <div class="step"><span class="step-emoji">🦁</span><div class="step-num">Step 02</div><div class="step-title">Simha arrives</div><div class="step-desc">Verified driver, OTP matched. Your keys, our paws on the wheel.</div></div>
+    <div class="step"><span class="step-emoji">🏠</span><div class="step-num">Step 03</div><div class="step-title">You're home</div><div class="step-desc">Safe. In your own car. No cab drama. Sleep well, legend.</div></div>
+    <div class="step"><span class="step-emoji">💸</span><div class="step-num">Bonus</div><div class="step-title">Fair price</div><div class="step-desc">Google Maps fare. No surge. Pay via UPI — done.</div></div>
+  </div>
+</section>
+
+<div class="stat-bar reveal">
+  <div class="stat"><div class="stat-val">₹10K+</div><div class="stat-label">Avg drink-drive fine in BLR</div></div>
+  <div class="stat"><div class="stat-val">149</div><div class="stat-label">Our starting fare (₹)</div></div>
+  <div class="stat"><div class="stat-val">0</div><div class="stat-label">App downloads needed</div></div>
+  <div class="stat"><div class="stat-val">ROAR</div><div class="stat-label">Our promise to you</div></div>
+</div>
+
+<!-- Simha-meter -->
+<section class="fun-section reveal">
+  <div class="section-label">The Simha-meter</div>
+  <div class="section-sub">How many have you had tonight? (we don't judge, we just drive)</div>
+  <div class="meter-wrap">
+    <div class="meter-label">Drinks tonight</div>
+    <input type="range" class="drunkslider" id="drunkSlider" min="0" max="10" value="0" oninput="updateMeter(this.value)">
+    <div class="meter-bar-bg"><div class="meter-fill" id="meterFill"></div></div>
+    <span class="meter-emoji" id="meterEmoji">😐</span>
+    <div class="meter-msg" id="meterMsg">Slide to see what Simha thinks...</div>
+  </div>
+</section>
+
+<!-- Comical Drink & Drive Problems Section -->
+<section class="problems-section reveal">
+  <div class="section-label">Why Drink &amp; Drive is a Bad Idea</div>
+  <div class="section-sub">Simha asked us to explain this. In his words: <em style="color:var(--gold)">"Very, very ROAR-fully."</em></div>
+
+  <div class="problems-grid">
+
+    <div class="problem-card">
+      <span class="pc-icon">💸</span>
+      <div class="pc-problem">Problem #1</div>
+      <div class="pc-title">Your wallet cries itself to sleep</div>
+      <div class="pc-desc">Drink-drive fine in Bangalore? A cool <strong style="color:#E8382A">₹10,000–30,000</strong>. First offence. DL suspended for 6 months. Car seized. Your chai budget? Gone for the year.</div>
+      <div class="pc-simha">
+        <span class="pc-simha-face">🦁</span>
+        <span class="pc-simha-quote">"For that money you could book Simha for 70 rides. SEVENTY. Do the maths, king."</span>
+      </div>
+      <div class="pc-vs">
+        <span class="pc-bad">₹30,000 fine</span>
+        <span class="pc-vs-label">VS</span>
+        <span class="pc-good">₹200 ride home</span>
+      </div>
+    </div>
+
+    <div class="problem-card">
+      <span class="pc-icon">🚔</span>
+      <div class="pc-problem">Problem #2</div>
+      <div class="pc-title">KP checkpoints at 1 AM aren't fun</div>
+      <div class="pc-desc">Karnataka Police runs <strong style="color:#E8382A">surprise nakabandis</strong> on every major route — Sarjapur, Old Airport Road, Koramangala — especially Fri &amp; Sat nights. Breathalyzer doesn't negotiate.</div>
+      <div class="pc-simha">
+        <span class="pc-simha-face">🦁</span>
+        <span class="pc-simha-quote">"Simha drives past checkpoints like a proud law-abiding lion. You sit back. Wave at the constable. Royally."</span>
+      </div>
+      <div class="pc-vs">
+        <span class="pc-bad">BAC &gt; 30mg/100ml = jail</span>
+        <span class="pc-vs-label">VS</span>
+        <span class="pc-good">Simha drives, you sleep</span>
+      </div>
+    </div>
+
+    <div class="problem-card">
+      <span class="pc-icon">🧠</span>
+      <div class="pc-problem">Problem #3</div>
+      <div class="pc-title">Your brain is basically offline</div>
+      <div class="pc-desc">After 3 drinks, reaction time slows by <strong style="color:#E8382A">40%</strong>. After 5, your judgment is running on vibes and bad decisions. You think you're driving great. The lamp post disagrees.</div>
+      <div class="pc-simha">
+        <span class="pc-simha-face">🦁</span>
+        <span class="pc-simha-quote">"Simha's reflexes are 100% sober, 100% of the time. Your reflexes after Old Monk? Questionable, bestie."</span>
+      </div>
+      <div class="pc-vs">
+        <span class="pc-bad">40% slower reactions</span>
+        <span class="pc-vs-label">VS</span>
+        <span class="pc-good">Simha: fully alert</span>
+      </div>
+    </div>
+
+    <div class="problem-card">
+      <span class="pc-icon">😬</span>
+      <div class="pc-problem">Problem #4</div>
+      <div class="pc-title">The "I'm fine, I'll manage" lie</div>
+      <div class="pc-desc">Every person who's ever driven drunk has said <strong style="color:#E8382A">"I'm fine, it's just 10 minutes."</strong> Most accidents happen within 5km of home. The false sense of confidence is literally part of how alcohol works.</div>
+      <div class="pc-simha">
+        <span class="pc-simha-face">🦁</span>
+        <span class="pc-simha-quote">"Simha has heard 'I'm fine' 500 times. Simha knows you're not fine. That's why Simha exists."</span>
+      </div>
+      <div class="pc-vs">
+        <span class="pc-bad">"I'm fine" (you're not)</span>
+        <span class="pc-vs-label">VS</span>
+        <span class="pc-good">Simha says you're fine</span>
+      </div>
+    </div>
+
+    <div class="problem-card">
+      <span class="pc-icon">🚗</span>
+      <div class="pc-problem">Problem #5</div>
+      <div class="pc-title">Your car deserves better</div>
+      <div class="pc-desc">You saved up for that car. Paid EMIs. Got it washed every Sunday. And now you're going to let drunk-you pilot it through Indiranagar's <strong style="color:#E8382A">3 AM pothole marathon?</strong> The car is judging you.</div>
+      <div class="pc-simha">
+        <span class="pc-simha-face">🦁</span>
+        <span class="pc-simha-quote">"Give Simha the keys. Your car will reach home unscratched. Simha treats every car like a Toyota ad."</span>
+      </div>
+      <div class="pc-vs">
+        <span class="pc-bad">Drunk + potholes = RIP</span>
+        <span class="pc-vs-label">VS</span>
+        <span class="pc-good">Simha pilots, car safe</span>
+      </div>
+    </div>
+
+    <div class="problem-card">
+      <span class="pc-icon">📱</span>
+      <div class="pc-problem">Problem #6</div>
+      <div class="pc-title">The taxi app saga at midnight</div>
+      <div class="pc-desc">Cab surge: <strong style="color:#E8382A">3.2x</strong>. Wait time: 22 mins. Driver cancels twice. You're standing outside Toit in the rain, arguing with the app. Ola &amp; Uber go "¯\_(ツ)_/¯".</div>
+      <div class="pc-simha">
+        <span class="pc-simha-face">🦁</span>
+        <span class="pc-simha-quote">"WhatsApp Simha. Flat fare. Your OWN car. No surge. No cancel. Simha comes to YOU. ROAR."</span>
+      </div>
+      <div class="pc-vs">
+        <span class="pc-bad">Cab surge ₹800+</span>
+        <span class="pc-vs-label">VS</span>
+        <span class="pc-good">Simha flat ₹149+</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="fact-strip reveal">
+    <span class="fact-strip-icon">📊</span>
+    <div class="fact-strip-text">
+      <strong>Real Bangalore numbers:</strong> Karnataka records over 4,500 drink-drive cases annually. 
+      Weekend nights account for 68% of all DUI incidents in Bangalore. 
+      The average fine + legal cost comes to <strong>₹25,000–₹40,000</strong>. 
+      Simha's average fare? <strong style="color:#2ECC71">₹220</strong>. 
+      The maths is embarrassingly simple.
+    </div>
+  </div>
+</section>
+
+
+<!-- ── TICKER BAND ── -->
+<div class="roar-band reveal">
+  <div class="roar-ticker" id="ticker"></div>
+</div>
+
+<!-- ── TESTIMONIALS ── -->
+<section class="testi-section reveal">
+  <div class="section-label">The Pride Speaks</div>
+  <div class="section-sub">100% real reactions from imaginary Bangaloreans (coming soon — yours could be first)</div>
+  <div class="testi-grid">
+
+    <div class="testi-card">
+      <span class="testi-verified">VERIFIED RIDER</span>
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">"Left my car outside Toit on a Thursday. Thought I'd Uber back in the morning. Then I found SoberSimha and just... went home. In my own car. Like a functioning adult."</div>
+      <div class="testi-bottom">
+        <div class="testi-avatar">🧔</div>
+        <div><div class="testi-name">Arjun K.</div><div class="testi-tag">Koramangala · 4-wheeler</div></div>
+      </div>
+    </div>
+
+    <div class="testi-card">
+      <span class="testi-verified">VERIFIED RIDER</span>
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">"I tried to convince myself I was 'fine to drive'. My friend opened WhatsApp, booked Simha, and just handed me a water bottle. I owe that man my DL."</div>
+      <div class="testi-bottom">
+        <div class="testi-avatar">👩</div>
+        <div><div class="testi-name">Priya S.</div><div class="testi-tag">Indiranagar · 4-wheeler</div></div>
+      </div>
+    </div>
+
+    <div class="testi-card">
+      <span class="testi-verified">VERIFIED RIDER</span>
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">"Driver arrived in 18 minutes, verified OTP, drove my Activa home, AND made sure I didn't leave my helmet at the bar. Simha is simply built different."</div>
+      <div class="testi-bottom">
+        <div class="testi-avatar">🧑</div>
+        <div><div class="testi-name">Rahul M.</div><div class="testi-tag">HSR Layout · 2-wheeler</div></div>
+      </div>
+    </div>
+
+    <div class="testi-card">
+      <span class="testi-verified">VERIFIED RIDER</span>
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">"My wife said 'if you drive tonight I'm changing the WiFi password.' I opened WhatsApp and booked Simha. Marriage saved. Car safe. ₹210 well spent."</div>
+      <div class="testi-bottom">
+        <div class="testi-avatar">👨‍💼</div>
+        <div><div class="testi-name">Vikram P.</div><div class="testi-tag">JP Nagar · 4-wheeler</div></div>
+      </div>
+    </div>
+
+    <div class="testi-card">
+      <span class="testi-verified">VERIFIED RIDER</span>
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">"Surge pricing was ₹780 on Uber. SoberSimha was ₹180 in my OWN Creta. I actually laughed out loud standing on Church Street at 1:30 AM. Top tier service."</div>
+      <div class="testi-bottom">
+        <div class="testi-avatar">👩‍💻</div>
+        <div><div class="testi-name">Deepa R.</div><div class="testi-tag">Whitefield · 4-wheeler</div></div>
+      </div>
+    </div>
+
+    <div class="testi-card">
+      <span class="testi-verified">VERIFIED RIDER</span>
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">"The driver wore the cap. Had the vibe. Drove my bike like he respected it. When we reached home he said 'safe and sound, sir.' I almost cried. Very dramatic."</div>
+      <div class="testi-bottom">
+        <div class="testi-avatar">🧑‍🎤</div>
+        <div><div class="testi-name">Karthik N.</div><div class="testi-tag">Jayanagar · 2-wheeler</div></div>
+      </div>
+    </div>
+
+  </div>
+  <div class="testi-bar reveal">
+    <span class="testi-bar-icon">🦁</span>
+    <div class="testi-bar-text">
+      <strong>Join the pride early.</strong> Everyone who registers now gets a <strong style="color:var(--gold)">first-ride discount</strong> + priority booking on launch night. Scroll up and drop your number.
+    </div>
+  </div>
+</section>
+
+<!-- ── FARE CALCULATOR ── -->
+<section class="calc-section reveal">
+  <div class="section-label">The Simha Fare-O-Meter</div>
+  <div class="section-sub">See exactly what your ride home costs. No surprises. No surge. Just Simha math.</div>
+  <div class="calc-card">
+    <div class="calc-row">
+      <span class="calc-label">Distance (km)</span>
+      <input class="calc-input" type="number" id="calcKm" placeholder="e.g. 12" min="1" max="80" oninput="calcFare()"/>
+    </div>
+    <div class="calc-row">
+      <span class="calc-label">Vehicle type</span>
+      <select class="calc-select" id="calcType" onchange="calcFare()">
+        <option value="4">4-Wheeler (Car)</option>
+        <option value="2">2-Wheeler (Bike/Scooter)</option>
+      </select>
+    </div>
+    <div class="calc-row">
+      <span class="calc-label">Time of night</span>
+      <select class="calc-select" id="calcTime" onchange="calcFare()">
+        <option value="1">Evening (7 PM – 11 PM)</option>
+        <option value="1.1">Late Night (11 PM – 2 AM)</option>
+        <option value="1.2">Very Late (2 AM – 5 AM)</option>
+      </select>
+    </div>
+    <button class="calc-btn" onclick="calcFare()">🦁 CALCULATE MY SIMHA RIDE</button>
+    <div class="calc-result" id="calcResult">
+      <div class="calc-fare" id="calcFareNum">₹---</div>
+      <div class="calc-breakdown" id="calcBreakdown"></div>
+      <div class="calc-simha" id="calcSimhaLine"></div>
+      <div class="calc-vs">
+        <span class="calc-bad" id="calcBad"></span>
+        <span style="font-size:.7rem;color:var(--muted);font-weight:700;">VS</span>
+        <span class="calc-good" id="calcGood"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── COMPARISON TABLE ── -->
+<section class="compare-section reveal">
+  <div class="section-label">Simha vs The World</div>
+  <div class="section-sub">Let's just put this on the table.</div>
+  <div class="compare-table">
+    <div class="cmp-head">
+      <span>Feature</span>
+      <span style="color:var(--gold)">🦁 Simha</span>
+      <span>Ola/Uber</span>
+      <span>Drunk-drive</span>
+    </div>
+    <div class="cmp-row"><span>Your own vehicle</span><span class="yes cmp-simha-col">✓</span><span class="no">✗</span><span class="yes">✓</span></div>
+    <div class="cmp-row"><span>No app needed</span><span class="yes cmp-simha-col">✓</span><span class="no">✗</span><span class="yes">✓</span></div>
+    <div class="cmp-row"><span>Fixed fare</span><span class="yes cmp-simha-col">✓</span><span class="no">✗</span><span class="mid">₹0 (for now)</span></div>
+    <div class="cmp-row"><span>No surge pricing</span><span class="yes cmp-simha-col">✓</span><span class="no">✗</span><span class="yes">✓</span></div>
+    <div class="cmp-row"><span>Actually legal</span><span class="yes cmp-simha-col">✓</span><span class="yes">✓</span><span class="no">✗</span></div>
+    <div class="cmp-row"><span>DL stays intact</span><span class="yes cmp-simha-col">✓</span><span class="yes">✓</span><span class="no">✗</span></div>
+    <div class="cmp-row"><span>Wallet survives</span><span class="yes cmp-simha-col">✓</span><span class="mid">Depends</span><span class="no">₹30K fine</span></div>
+    <div class="cmp-row"><span>OTP verified trip</span><span class="yes cmp-simha-col">✓</span><span class="yes">✓</span><span class="no">✗</span></div>
+    <div class="cmp-row"><span>Lion vibes</span><span class="yes cmp-simha-col">✓✓✓</span><span class="no">✗</span><span class="no">✗</span></div>
+  </div>
+</section>
+
+<!-- ── LAUNCH COUNTDOWN ── -->
+<section class="countdown-section reveal">
+  <div class="section-label">Simha Launches In</div>
+  <div class="section-sub">Every second brings us closer to safer Bangalore weekends.</div>
+  <div class="cd-wrap">
+    <div class="cd-box"><span class="cd-num" id="cdD">00</span><div class="cd-unit">Days</div></div>
+    <div class="cd-box"><span class="cd-num" id="cdH">00</span><div class="cd-unit">Hours</div></div>
+    <div class="cd-box"><span class="cd-num" id="cdM">00</span><div class="cd-unit">Minutes</div></div>
+    <div class="cd-box"><span class="cd-num" id="cdS">00</span><div class="cd-unit">Seconds</div></div>
+  </div>
+  <div class="cd-sub">Target launch: <strong style="color:var(--gold)">Ugadi Weekend 2026</strong> — the first big party night of the year 🎊</div>
+</section>
+
+<!-- ── SHARE SECTION ── -->
+<section class="share-section reveal">
+  <div class="section-label">Spread the ROAR</div>
+  <div class="section-sub">Your friends need to know Simha is coming. Tag the one who always says "I'm fine to drive."</div>
+  <div class="share-btns">
+    <button class="share-btn wa" onclick="shareWA()">📱 Share on WhatsApp</button>
+    <button class="share-btn tw" onclick="shareTW()">🐦 Share on Twitter</button>
+    <button class="share-btn cp" onclick="copyLink()">🔗 Copy Link</button>
+  </div>
+</section>
+
+<div class="copied-toast" id="copiedToast">Link copied! ROAR 🦁</div>
+
+<!-- ── STICKY WA BAR ── -->
+<div id="waBar">
+  <div class="wa-bar-left">
+    <span class="wa-bar-lion">🦁</span>
+    <div class="wa-bar-text"><strong>SoberSimha is coming!</strong><br>Register now for launch-night priority.</div>
+  </div>
+  <button class="wa-btn" onclick="document.getElementById('wpNum').scrollIntoView({behavior:'smooth'});document.getElementById('wpNum').focus();">
+    ↑ Get Early Access
+  </button>
+  <button class="wa-bar-close" onclick="document.getElementById('waBar').style.display='none'">✕</button>
+</div>
+
+<!-- Footer -->
+<footer>
+  <p>🦁 <span>SoberSimha</span> · <span>ಸೋಬರ್ ಸಿಂಹ</span> — Namma Bangalore ka Sober Lion &nbsp;|&nbsp; Launching Soon &nbsp;|&nbsp; <span>#NoMoreDrinkAndDrive</span></p>
+  <p style="margin-top:6px;opacity:.45;">Made with love for Bangalore's night owls 🌙</p>
+</footer>
+
+<script>
+// ── STARS ──
+(function(){
+  const el=document.getElementById('stars');
+  for(let i=0;i<130;i++){
+    const s=document.createElement('div');s.className='star';
+    const z=Math.random()*2.5+.5;
+    s.style.cssText='width:'+z+'px;height:'+z+'px;left:'+Math.random()*100+'%;top:'+Math.random()*72+'%;--d:'+(2+Math.random()*4)+'s;--dl:'+(Math.random()*4)+'s';
+    el.appendChild(s);
+  }
+})();
+
+// ── SPEECH BUBBLE ROTATION ──
+const bubbles=['🍺 You drink,<br>I drive. ROAR!','😴 You sleep,<br>I navigate!','🎉 Party hard,<br>go home safe!','🚗 Your car,<br>my mane on wheel!','🦁 No DUI.<br>Just ROAR!'];
+let bIdx=0;
+const bubbleEl=document.getElementById('speechBubble');
+setInterval(()=>{
+  bIdx=(bIdx+1)%bubbles.length;
+  bubbleEl.style.cssText+='opacity:0;transform:scale(.7);transition:all .3s ease;';
+  setTimeout(()=>{bubbleEl.innerHTML=bubbles[bIdx];bubbleEl.style.cssText+='opacity:1;transform:scale(1);';},340);
+},3500);
+
+// ── SCROLL REVEAL ──
+const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible');}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(r=>obs.observe(r));
+
+// ── FORM ──
+function handleSubmit(ev){
+  const btn=document.getElementById('submitBtn');
+  const wp=document.getElementById('wpNum').value.trim();
+  const em=document.getElementById('emailId').value.trim();
+  if(!wp||!em){
+    btn.style.background='#E8382A';btn.textContent='Fill both fields! 🦁';
+    setTimeout(()=>{btn.style.background='';btn.textContent='🦁 NOTIFY ME AT LAUNCH';},2000);
+    return;
+  }
+  const r=btn.getBoundingClientRect();
+  const rip=document.createElement('span');rip.className='ripple';
+  const sz=Math.max(btn.clientWidth,btn.clientHeight);
+  rip.style.cssText='width:'+sz+'px;height:'+sz+'px;left:'+(ev.clientX-r.left-sz/2)+'px;top:'+(ev.clientY-r.top-sz/2)+'px';
+  btn.appendChild(rip);setTimeout(()=>rip.remove(),650);
+  document.getElementById('formArea').style.display='none';
+  document.getElementById('successBox').classList.add('show');
+  bubbleEl.innerHTML='Welcome to<br>the pride! 🦁';
+}
+
+// ── SIMHA-METER ──
+const mEmojis=['😐','😏','😄','😁','🤩','😜','🥴','😵','🤢','💀','👻'];
+const mMsgs=['Slide to see what Simha thinks...','One drink? You are fine. But call us anyway!','Simha is warming up the engine...','Three is a party. Simha is on the way!','Definitely message us. Simha is ready','Five rounds? Simha is running to you!','Six?! Your car keys belong to Simha now','Seven... ROAR! We are already outside.','Eight drinks. Simha will carry you if needed','Nine?! How are you even reading this?!','TEN. You are a legend. Now go home'];
+function updateMeter(v){
+  document.getElementById('meterFill').style.width=(v/10*100)+'%';
+  document.getElementById('meterEmoji').textContent=mEmojis[+v];
+  document.getElementById('meterMsg').textContent=mMsgs[+v];
+}
+
+// ══════════════════════════════════════════
+//  CURSOR SYSTEM — physics spring follower
+// ══════════════════════════════════════════
+const curEl  = document.getElementById('cur');
+const cS     = document.getElementById('cSimha');
+const rxn    = document.getElementById('rxn');
+const cpL    = document.getElementById('cpL');
+const cpR    = document.getElementById('cpR');
+const cbL    = document.getElementById('cbL');
+const cbR    = document.getElementById('cbR');
+const cMouth = document.getElementById('cMouth');
+const cTail  = document.getElementById('cTail');
+const cShadow= document.getElementById('cShadow');
+
+// Physics
+let mx=innerWidth/2, my=innerHeight/2;
+let sx=innerWidth/2, sy=innerHeight/2;
+let vx=0, vy=0;
+let pPx=mx, pPy=my;
+let idleTmr, idle=false, rxnTmr;
+
+// Spring constants
+const SPRING=0.092, DAMP=0.74;
+
+// Reaction lines
+const rxns={
+  btn:['ROAR! Click me!','Go on... I dare you!','Magic button!'],
+  inp:['Type here, human!','Number please!','Simha waits...'],
+  pil:['Nice choice!','Purrfect!','Simha approves!'],
+  stp:['Easy lion squeezy!','Great step!','Simha knows this!'],
+  dft:['ROAR!','Simha sees you!','Hello human!','Where to?','On duty 🦁'],
+};
+function rr(k){const a=rxns[k]||rxns.dft;return a[Math.floor(Math.random()*a.length)];}
+function showRxn(txt){
+  clearTimeout(rxnTmr);
+  rxn.textContent=txt;
+  rxn.style.left=(sx+20)+'px';
+  rxn.style.top=(sy-120)+'px';
+  rxn.classList.add('on');
+  rxnTmr=setTimeout(()=>rxn.classList.remove('on'),2100);
+}
+
+document.addEventListener('mousemove',function(e){
+  mx=e.clientX; my=e.clientY;
+  curEl.style.transform='translate3d('+mx+'px,'+my+'px,0)';
+  // paw trail
+  const dx=mx-pPx, dy=my-pPy;
+  if(dx*dx+dy*dy>58*58){
+    const p=document.createElement('div');
+    p.className='paw-trail'; p.textContent='🐾';
+    const ang=(Math.atan2(dy,dx)*180/Math.PI)+90;
+    p.style.cssText='left:'+(mx-7)+'px;top:'+(my-7)+'px;--r:'+ang+'deg;';
+    document.body.appendChild(p);
+    setTimeout(()=>p.remove(),750);
+    pPx=mx; pPy=my;
+  }
+  clearTimeout(idleTmr);
+  if(idle){cS.style.animation='';idle=false;}
+  idleTmr=setTimeout(()=>{idle=true;cS.style.animation='idleWag 2s ease-in-out infinite';},2600);
+});
+
+document.addEventListener('mousedown',()=>{curEl.classList.add('dn');vy-=7;sy-=12;});
+document.addEventListener('mouseup',()=>curEl.classList.remove('dn'));
+
+document.addEventListener('mouseover',function(e){
+  const t=e.target;
+  let k=null;
+  if(t.tagName==='BUTTON'||t.closest('button'))k='btn';
+  else if(t.tagName==='INPUT')k='inp';
+  else if(t.closest('.pill'))k='pil';
+  else if(t.closest('.step'))k='stp';
+  if(!k||Math.random()>.42)return;
+  showRxn(rr(k));
+});
+
+// idle wiggle keyframes injected once
+(function(){
+  const st=document.createElement('style');
+  st.textContent='@keyframes idleWag{0%,100%{transform:rotate(-3deg) scale(1);}50%{transform:rotate(3deg) scale(1.03);}}';
+  document.head.appendChild(st);
+})();
+
+// Main animation loop
+function tick(){
+  requestAnimationFrame(tick);
+
+  // Spring physics toward cursor
+  vx=(vx+(mx-sx)*SPRING)*DAMP;
+  vy=(vy+(my-sy)*SPRING)*DAMP;
+  sx+=vx; sy+=vy;
+
+  // Speed
+  const spd=Math.sqrt(vx*vx+vy*vy);
+
+  // Tilt + squash-stretch
+  const tilt=Math.max(-22,Math.min(22,vx*2.6));
+  const sqX=Math.min(1.15,1+spd*.007);
+  const sqY=1/sqX;
+
+  // Single transform does all positioning + effects — no conflict with left/top
+  const tx=sx-50, ty=sy-105;
+  if(!idle){
+    cS.style.transform='translate3d('+tx+'px,'+ty+'px,0) rotate('+tilt+'deg) scaleX('+sqX+') scaleY('+sqY+')';
+  } else {
+    cS.style.transform='translate3d('+tx+'px,'+ty+'px,0)';
+  }
+
+  // Shadow: shrinks as Simha moves fast (appears to float higher)
+  const ssc=Math.max(.35,1-spd*.03);
+  cShadow.setAttribute('rx',(20*ssc).toFixed(1));
+  cShadow.setAttribute('ry',(4*ssc).toFixed(1));
+
+  // Eye tracking: pupils look toward cursor
+  // Simha center in screen space: sx, sy-50 (approx head center)
+  const headX=sx, headY=sy-67;
+  const ex=mx-headX, ey=my-headY;
+  const ed=Math.sqrt(ex*ex+ey*ey)||1;
+  const nx=ex/ed, ny=ey/ed;
+  const po=Math.min(2.4,ed*.045);
+
+  cpL.setAttribute('cx',(41+nx*po).toFixed(2));
+  cpL.setAttribute('cy',(52+ny*po).toFixed(2));
+  cpR.setAttribute('cx',(59+nx*po).toFixed(2));
+  cpR.setAttribute('cy',(52+ny*po).toFixed(2));
+
+  // Eyebrows: raise on speed (surprise), lower when idle
+  const br=Math.min(6,spd*.42);
+  const bY=(44-br).toFixed(1);
+  cbL.setAttribute('d','M35 '+(+bY+4)+' Q41 '+bY+' 47 '+(+bY+3));
+  cbR.setAttribute('d','M53 '+(+bY+3)+' Q59 '+bY+' 65 '+(+bY+4));
+
+  // Mouth widens with speed
+  const md=(75+Math.min(6,spd*.55)).toFixed(1);
+  cMouth.setAttribute('d','M44 68 Q50 '+md+' 56 68');
+
+  // Tail: wag speed and amplitude increase with movement
+  const tw=Math.sin(Date.now()/340)*(15+spd*2.2);
+  cTail.style.transform='rotate('+tw+'deg)';
+  cTail.style.transformOrigin='66px 88px';
+
+  // Keep reaction bubble following
+  if(rxn.classList.contains('on')){
+    rxn.style.left=(sx+20)+'px';
+    rxn.style.top=(sy-120)+'px';
+  }
+}
+tick();
+
+// ── TICKER BAND ──
+(function(){
+  const items=['🦁 SoberSimha Coming Soon','🍺 You Drink · Simha Drives','🐾 Namma Bangalore','🛡 No More Drink & Drive','⚡ WhatsApp to Book','🔑 Your Car · Our Paws','🦁 SoberSimha Coming Soon','🍺 You Drink · Simha Drives','🐾 Namma Bangalore','🛡 No More Drink & Drive','⚡ WhatsApp to Book','🔑 Your Car · Our Paws'];
+  const t=document.getElementById('ticker');
+  items.forEach(txt=>{const d=document.createElement('div');d.className='roar-ticker-item';d.innerHTML='<span>'+txt+'</span><span style="opacity:.3">·</span>';t.appendChild(d);});
+})();
+
+// ── STICKY WA BAR (show after scroll) ──
+(function(){
+  const bar=document.getElementById('waBar');
+  window.addEventListener('scroll',()=>{
+    if(window.scrollY>500)bar.classList.add('visible');
+  },{passive:true});
+})();
+
+// ── COUNTDOWN ──
+(function(){
+  // Target: April 13 2026 Ugadi
+  const target=new Date('2026-04-13T00:00:00+05:30').getTime();
+  function pad(n){return String(n).padStart(2,'0');}
+  function tick(){
+    const now=Date.now();
+    const diff=Math.max(0,target-now);
+    const d=Math.floor(diff/864e5);
+    const h=Math.floor((diff%864e5)/36e5);
+    const m=Math.floor((diff%36e5)/6e4);
+    const s=Math.floor((diff%6e4)/1e3);
+    document.getElementById('cdD').textContent=pad(d);
+    document.getElementById('cdH').textContent=pad(h);
+    document.getElementById('cdM').textContent=pad(m);
+    document.getElementById('cdS').textContent=pad(s);
+  }
+  tick(); setInterval(tick,1000);
+})();
+
+// ── FARE CALCULATOR ──
+const simhaQuotes=['Cheaper than your bar tab. ROAR!','Your DL thanks you. Simha thanks you.','Simha approves this decision 🦁','Even your car is relieved, king.','Smart choice. Simha is on the way!','Your wallet called. It said thank you.'];
+function calcFare(){
+  const km=parseFloat(document.getElementById('calcKm').value)||0;
+  const type=+document.getElementById('calcType').value;
+  const mult=parseFloat(document.getElementById('calcTime').value);
+  if(km<1)return;
+  const base=type===4?149:99;
+  const perKm=type===4?13:9;
+  const raw=Math.round((base+perKm*km)*mult);
+  const uberEst=Math.round(raw*2.8+120);
+  document.getElementById('calcFareNum').textContent='\u20B9'+raw;
+  document.getElementById('calcBreakdown').innerHTML=
+    'Base \u20B9'+base+' + \u20B9'+perKm+'/km &times; '+km.toFixed(1)+'km'+(mult>1?' + night surcharge':'')+'<br>'+
+    (type===4?'4-Wheeler':'2-Wheeler')+' &nbsp;·&nbsp; OTP verified &nbsp;·&nbsp; flat fare';
+  document.getElementById('calcSimhaLine').textContent=simhaQuotes[Math.floor(Math.random()*simhaQuotes.length)];
+  document.getElementById('calcBad').textContent='Uber surge ~\u20B9'+uberEst;
+  document.getElementById('calcGood').textContent='Simha \u20B9'+raw+' flat';
+  const res=document.getElementById('calcResult');
+  res.classList.remove('show');
+  void res.offsetWidth;
+  res.classList.add('show');
+}
+
+// ── SHARE FUNCTIONS ──
+const shareText='SoberSimha is coming to Bangalore! Your car, their driver — safe ride home after a night out. No app, just WhatsApp. Register now:';
+const shareUrl='https://soberSimha.in';
+function shareWA(){window.open('https://wa.me/?text='+encodeURIComponent(shareText+' '+shareUrl),'_blank');}
+function shareTW(){window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(shareText)+'&url='+encodeURIComponent(shareUrl),'_blank');}
+function copyLink(){
+  navigator.clipboard.writeText(shareUrl).then(()=>{
+    const t=document.getElementById('copiedToast');
+    t.classList.add('show');
+    setTimeout(()=>t.classList.remove('show'),2200);
+  });
+}
+
+</script>
+</body>
+</html>
